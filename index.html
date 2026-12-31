@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Begin Map – מצא כיתה בבגין</title>
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Begin High School, Eilat: find any room and get walking directions. מצאו כל חדר בבית הספר בגין באילת. Найдите любой кабинет в школе Begin.">
+  <link rel="canonical" href="https://beginmap.github.io/begin-nav/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Begin Map">
+  <meta property="og:title" content="Begin Map – מצא כיתה בבגין">
+  <meta property="og:description" content="Begin High School, Eilat: find any room and get walking directions. מצאו כל חדר בבית הספר בגין באילת. Найдите любой кабинет в школе Begin.">
+  <meta property="og:url" content="https://beginmap.github.io/begin-nav/">
+  <meta property="og:image" content="https://beginmap.github.io/begin-nav/icons/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://beginmap.github.io/begin-nav/icons/og.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Begin Map","alternateName":["BeginMap","Begin Nav","בגין מאפ","מפת בגין","Бегин Мап"],"url":"https://beginmap.github.io/begin-nav/","description":"Begin High School, Eilat: find any room and get walking directions. מצאו כל חדר בבית הספר בגין באילת. Найдите любой кабинет в школе Begin.","applicationCategory":"TravelApplication","operatingSystem":"Any","inLanguage":["he","ru","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"ILS"}}</script>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <script>window.__isNight=function(){var q=/[?&]t=(\d{1,2})/.exec(location.search);if(q)return+q[1]<6||+q[1]>=18;var r=Math.PI/180,n=Date.now()/864e5-10957.5,g=(357.528+.9856003*n)*r,l=(280.46+.9856474*n)%360*r+(1.915*Math.sin(g)+.02*Math.sin(2*g))*r,e=23.439*r,d=Math.asin(Math.sin(e)*Math.sin(l)),a=Math.atan2(Math.cos(e)*Math.sin(l),Math.cos(l)),h=((18.697374558+24.06570982441908*n)%24*15+34.9392)*r-a,f=29.5617*r;return Math.asin(Math.sin(f)*Math.sin(d)+Math.cos(f)*Math.cos(d)*Math.cos(h))/r<-3};
+  (function(){var n=__isNight(),l=document.createElement("link");if(n)document.documentElement.dataset.night="1";l.rel="preload";l.as="image";l.fetchPriority="high";l.href="public/map/"+(n?"an":"ad")+"/0.webp";document.head.appendChild(l);
+  /* шрифт указателей и сторона письма для языка, выбранного в прошлый раз: первый кадр уже на своём месте */
+  var g=/[?&]lang=(he|ru|en)/.exec(location.search),f=document.createElement("link");try{g=g?g[1]:localStorage.getItem("lang")}catch(e){g=0}g=g||(navigator.language||"").slice(0,2).toLowerCase();if(g==="ru"||g==="en"){document.documentElement.lang=g;document.documentElement.dir="ltr"}f.rel="preload";f.as="font";f.type="font/woff2";f.crossOrigin="";f.href="public/fonts/"+({ru:"golos-cyrillic",en:"golos-latin"}[g]||"heebo-hebrew")+".woff2";document.head.appendChild(f);})()</script>
+  <script>try{window.__early={};["config","levels","rooms","walk","photos","evacuation","map"].forEach(function(n){var p="data/"+n+".json";window.__early[p]=fetch(p,{cache:"no-cache"})})}catch(e){}</script>
+  <link rel="modulepreload" href="src/app.js">
+  <link rel="modulepreload" href="src/data.js">
+  <link rel="modulepreload" href="src/routing.js">
+  <link rel="modulepreload" href="src/search.js">
+  <link rel="modulepreload" href="src/i18n.js">
+  <link rel="modulepreload" href="src/directions.js">
+  <link rel="modulepreload" href="src/positioning.js">
+  <link rel="modulepreload" href="src/map.js">
+  <link rel="modulepreload" href="src/mapscene.js">
+  <link rel="modulepreload" href="src/letters.js">
+  <link rel="modulepreload" href="src/roofs.js">
+  <link rel="modulepreload" href="src/mist.js">
+  <link rel="modulepreload" href="src/cars2d.js">
+  <link rel="modulepreload" href="src/ui.js">
+  <script>try{var l=localStorage.getItem("layout")||(innerWidth>=900?"desktop":"phone");document.documentElement.dataset.layout=l}catch(e){document.documentElement.dataset.layout=innerWidth>=900?"desktop":"phone"}</script>
+  <script>if(!/[?&](nointro|to|at|shelter|quake|spot)\b/.test(location.search)&&!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)){document.documentElement.classList.add("has-intro");["a","s"].forEach(function(k){var l=document.createElement("link");l.rel="preload";l.as="image";l.fetchPriority="high";l.href="public/open/"+(document.documentElement.dataset.night?"n":"d")+"/"+k+".webp";document.head.appendChild(l)})}</script>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="intro" id="intro" aria-hidden="true"><i class="op__sea"></i><div class="op__st"><div class="op__pl"><i class="op__h"></i><i class="op__g"></i><i class="op__l" style="--x:-20;--y:-476;--w:444;--h:794;--i:460;--j:3431;--n:0"><i><i></i></i></i><i class="op__l" style="--x:451;--y:-465;--w:369;--h:773;--i:906;--j:3431;--n:1"><i><i></i></i></i><i class="op__l" style="--x:843;--y:-485;--w:465;--h:813;--i:1326;--j:2371;--n:2"><i><i></i></i></i><i class="op__l" style="--x:1341;--y:-465;--w:182;--h:773;--i:1279;--j:3431;--n:3"><i><i></i></i></i><i class="op__l" style="--x:1564;--y:-476;--w:456;--h:795;--i:0;--j:3431;--n:4"><i><i></i></i></i><i class="op__l op__l--map" data-l="M" style="--x:-9;--y:382;--w:744;--h:1056;--i:0;--j:2371;--n:5"><i><i class="op__r" style="--dx:-11;--dy:8;--w:755;--h:1206;--i:0;--j:0"></i><i class="op__t"></i></i></i><i class="op__l op__l--map" data-l="A" style="--x:751;--y:369;--w:671;--h:1063;--i:677;--j:1210;--n:6"><i><i class="op__r" style="--dx:-1;--dy:53;--w:674;--h:1158;--i:0;--j:1210"></i><i class="op__t"></i></i></i><i class="op__l op__l--map" data-l="P" style="--x:1446;--y:422;--w:576;--h:1031;--i:747;--j:2371;--n:7"><i><i class="op__r" style="--dx:-5;--dy:0;--w:577;--h:1163;--i:758;--j:0"></i><i class="op__t"></i></i></i><i class="op__m"></i><i class="op__w" style="--x:-1130;--y:832;--w:960;--v:0"></i><i class="op__w" style="--x:300;--y:815;--w:900;--v:2"></i><i class="op__w" style="--x:-420;--y:880;--w:1060;--v:1"></i><i class="op__w" style="--x:-880;--y:1005;--w:800;--v:3"></i></div></div><svg class="op__by" viewBox="0 0 1446 120"><defs><path id="dc" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></defs><path d="M193 114Q183 114 174 111Q166 108 160 102Q154 96 150 87Q147 78 147 67Q147 57 150 48Q154 40 160 34Q166 28 174 25Q182 22 191 22Q202 22 210 25Q218 28 224 33Q230 38 233 46Q236 54 236 64Q236 74 233 80Q230 86 225 89Q221 92 214 92Q210 92 206 90Q203 88 202 83Q200 87 196 90Q193 92 188 92Q179 92 174 86Q169 81 169 69V66Q169 55 174 49Q179 44 187 44Q191 44 193 44Q196 45 197 47Q199 49 200 51V44H210V72Q210 78 211 80Q213 81 216 81Q219 81 221 80Q223 78 224 74Q225 71 225 64Q225 55 223 49Q220 43 216 39Q211 35 205 33Q199 31 191 31Q184 31 178 34Q172 36 167 41Q163 45 160 52Q158 59 158 67Q158 79 162 88Q167 96 175 100Q182 105 193 105Q201 105 206 103Q212 101 215 99V109Q212 111 206 113Q201 114 193 114ZM190 81Q194 81 197 79Q199 76 199 71V65Q199 60 197 57Q194 54 190 54Q186 54 183 57Q181 60 181 66V69Q181 76 183 79Q186 81 190 81ZM267 94Q260 94 255 91Q250 88 247 82Q245 76 245 67V65Q245 56 247 51Q250 45 255 42Q260 39 267 39Q272 39 277 41Q281 43 283 47V23H296V93H284V85Q282 89 278 92Q274 94 267 94ZM270 83Q274 83 277 82Q280 80 282 77Q283 74 283 69V63Q283 59 282 56Q280 53 277 51Q274 50 270 50Q265 50 261 54Q258 58 258 65V67Q258 75 261 79Q265 83 270 83ZM324 94Q319 94 315 92Q311 90 309 86Q307 82 307 78Q307 70 311 65Q316 61 326 61H341V59Q341 54 339 52Q337 50 331 50Q327 50 325 51Q323 53 323 55H310Q310 50 312 47Q315 43 320 41Q325 39 332 39Q339 39 344 41Q349 43 352 47Q355 52 355 59V80Q355 84 355 87Q355 90 355 93H343Q342 91 342 90Q342 88 342 86Q340 89 336 92Q331 94 324 94ZM328 84Q332 84 335 83Q338 82 339 79Q341 77 341 73V71H328Q324 71 322 72Q320 74 320 77Q320 80 322 82Q324 84 328 84ZM383 93 361 40H376L390 77L403 40H417L397 93ZM425 93V40H438V93ZM432 35Q428 35 426 33Q424 31 424 27Q424 24 426 21Q428 19 432 19Q435 19 437 21Q440 23 440 27Q440 30 437 33Q435 35 432 35ZM471 94Q464 94 459 91Q454 88 451 82Q449 76 449 67V65Q449 56 451 51Q454 45 459 42Q464 39 471 39Q477 39 481 41Q485 43 487 47V23H501V93H488V85Q486 89 482 92Q478 94 471 94ZM474 83Q478 83 481 82Q484 80 486 77Q487 74 487 69V63Q487 59 486 56Q484 53 481 51Q478 50 474 50Q469 50 465 54Q462 58 462 65V67Q462 75 466 79Q469 83 474 83ZM522 94Q520 94 518 93Q516 92 515 90Q514 88 514 86Q514 82 516 80Q519 77 522 77Q526 77 528 80Q531 82 531 86Q531 88 529 90Q528 92 526 93Q525 94 522 94ZM545 93V40H558V93ZM551 35Q548 35 545 33Q543 31 543 27Q543 24 545 21Q548 19 551 19Q555 19 557 21Q559 23 559 27Q559 30 557 33Q555 35 551 35ZM571 93V23H584V62L604 40H619L598 63L621 93H605L590 71L584 78V93ZM638 94Q635 94 633 93Q631 92 630 90Q629 88 629 86Q629 82 632 80Q634 77 638 77Q641 77 644 80Q646 82 646 86Q646 88 645 90Q644 92 642 93Q640 94 638 94ZM910 114Q900 114 892 111Q883 108 877 102Q871 96 868 87Q864 78 864 67Q864 57 868 48Q871 40 877 34Q883 28 891 25Q899 22 909 22Q919 22 927 25Q935 28 941 33Q947 38 950 46Q953 54 953 64Q953 74 950 80Q948 86 943 89Q938 92 932 92Q927 92 924 90Q920 88 919 83Q917 87 914 90Q910 92 905 92Q896 92 891 86Q886 81 886 69V66Q886 55 891 49Q896 44 904 44Q908 44 910 44Q913 45 914 47Q916 49 917 51V44H927V72Q927 78 929 80Q930 81 933 81Q936 81 938 80Q940 78 941 74Q943 71 943 64Q943 55 940 49Q937 43 933 39Q928 35 922 33Q916 31 909 31Q902 31 895 34Q889 36 885 41Q880 45 877 52Q875 59 875 67Q875 79 879 88Q884 96 892 100Q900 105 910 105Q918 105 924 103Q929 101 933 99V109Q929 111 923 113Q918 114 910 114ZM907 81Q911 81 914 79Q916 76 916 71V65Q916 60 914 57Q911 54 907 54Q903 54 900 57Q898 60 898 66V69Q898 76 901 79Q903 81 907 81ZM982 94Q976 94 972 92Q968 90 967 86Q965 82 965 75V23H978V74Q978 79 979 81Q981 82 985 82Q986 82 987 82Q988 82 989 82V93Q988 93 987 93Q986 94 984 94Q983 94 982 94ZM998 93V40H1011V93ZM1005 35Q1001 35 999 33Q997 31 997 27Q997 24 999 21Q1001 19 1005 19Q1008 19 1011 21Q1013 23 1013 27Q1013 30 1011 33Q1008 35 1005 35ZM1040 94Q1035 94 1031 92Q1027 90 1024 86Q1022 82 1022 78Q1022 70 1027 65Q1032 61 1041 61H1057V59Q1057 54 1055 52Q1052 50 1047 50Q1043 50 1041 51Q1039 53 1039 55H1025Q1026 50 1028 47Q1031 43 1036 41Q1041 39 1048 39Q1055 39 1060 41Q1065 43 1068 47Q1070 52 1070 59V80Q1070 84 1070 87Q1071 90 1071 93H1059Q1058 91 1058 90Q1058 88 1058 86Q1056 89 1052 92Q1047 94 1040 94ZM1044 84Q1047 84 1050 83Q1053 82 1055 79Q1057 77 1057 73V71H1044Q1040 71 1038 72Q1036 74 1036 77Q1036 80 1038 82Q1040 84 1044 84ZM1082 93V40H1094V48Q1096 44 1100 42Q1104 39 1109 39Q1115 39 1119 41Q1123 44 1124 48Q1126 44 1131 41Q1135 39 1140 39Q1149 39 1153 44Q1158 49 1158 59V93H1145V62Q1145 55 1143 53Q1141 50 1136 50Q1133 50 1131 51Q1129 53 1128 55Q1126 58 1126 62V93H1113V62Q1113 55 1111 53Q1109 50 1105 50Q1102 50 1100 51Q1098 53 1096 55Q1095 58 1095 62V93ZM1169 93V40H1181V48Q1183 44 1188 42Q1192 39 1199 39Q1209 39 1214 44Q1218 49 1218 59V93H1205V62Q1205 56 1203 53Q1200 50 1194 50Q1190 50 1188 52Q1185 53 1184 56Q1182 59 1182 62V93ZM1246 94Q1240 94 1236 92Q1232 90 1230 86Q1228 82 1228 78Q1228 70 1233 65Q1237 61 1247 61H1263V59Q1263 54 1260 52Q1258 50 1253 50Q1248 50 1246 51Q1244 53 1244 55H1231Q1231 50 1234 47Q1236 43 1241 41Q1246 39 1253 39Q1260 39 1265 41Q1270 43 1273 47Q1276 52 1276 59V80Q1276 84 1276 87Q1276 90 1276 93H1264Q1264 91 1264 90Q1264 88 1264 86Q1262 89 1257 92Q1253 94 1246 94ZM1250 84Q1253 84 1256 83Q1259 82 1261 79Q1263 77 1263 73V71H1249Q1245 71 1243 72Q1241 74 1241 77Q1241 80 1243 82Q1246 84 1250 84ZM1313 94Q1308 94 1303 92Q1298 90 1294 86Q1290 82 1288 75Q1286 68 1286 58V56Q1286 47 1288 40Q1290 34 1294 30Q1298 26 1303 24Q1308 22 1313 22Q1319 22 1324 24Q1329 26 1333 30Q1336 34 1338 40Q1340 47 1340 56V58Q1340 68 1338 75Q1336 82 1333 86Q1329 90 1324 92Q1319 94 1313 94ZM1313 82Q1316 82 1318 81Q1320 80 1322 77Q1324 74 1324 70Q1325 65 1325 58V56Q1325 48 1324 43Q1322 38 1319 36Q1317 34 1313 34Q1310 34 1307 36Q1304 38 1303 43Q1301 48 1301 56V58Q1301 65 1302 70Q1303 74 1305 77Q1306 80 1309 81Q1311 82 1313 82ZM1350 93V81H1366V38L1350 50V35L1367 23H1381V81H1394V93ZM1396 108V98H1446V108Z"/><use href="#dc" transform="translate(0 3)scale(4.75)"/><use href="#dc" transform="translate(717 3)scale(4.75)"/></svg></div>
+  <script>(function(){var h=document.documentElement,e=document.getElementById("intro"),d=0,on=0,im,I=window.__intro={again:false,on:function(){return on&&!d},taken:function(){d=1;end()},open:open};if(!h.classList.contains("has-intro")){e.remove();return}
+  try{var k=new Date().toDateString();I.again=localStorage.getItem("opened")===k;localStorage.setItem("opened",k)}catch(x){}
+  /* раньше __introAt карта спуск не начинает (src/app.js, arrive): слово успевают прочесть; второй раз за день — почти сразу */
+  window.__introAt=1/0;var F="public/open/"+(h.dataset.night?"n":"d")+"/";im=I.im=new Image();im.src=F+"a.webp";I.sea=new Image();I.sea.src=F+"s.webp";(im.decode?im.decode():Promise.reject()).catch(function(){}).then(function(){requestAnimationFrame(function(){if(d||!im.naturalWidth)return;on=1;e.classList.add("is-on");window.__introAt=performance.now()+(I.again?380:700)})});
+  function end(){removeEventListener("pointerdown",open,true);removeEventListener("keydown",open,true)}
+  function open(){if(d)return;d=1;window.__introAt=0;end();e.classList.add("is-open");h.classList.replace("has-intro","intro-open");setTimeout(function(){e.remove()},260);setTimeout(function(){h.classList.remove("intro-open")},700)}
+  addEventListener("pointerdown",open,true);addEventListener("keydown",open,true);
+  /* медленная сеть: сайт готов, а картинок букв всё нет — открываем и так; не готов — ждём до 9 с */
+  setTimeout(function w(){h.dataset.ready||performance.now()>9e3?open():setTimeout(w,250)},I.again?2600:3600)})()</script>
+  <a class="skip" href="#q" id="skip">Search</a>
+  <div class="app" id="app" data-sheet="peek">
+    <aside class="sheet" id="sheet" data-state="peek" aria-labelledby="appTitle">
+      <button class="sheet__grab" id="grab" type="button" aria-expanded="false" aria-controls="sheetBody"><span class="sheet__bar" aria-hidden="true"></span></button>
+      <header class="sheet__head">
+        <h1 class="sheet__title" id="appTitle" dir="ltr">Begin Map</h1>
+      </header>
+      <div class="sheet__body" id="sheetBody">
+        <section id="viewSearch">
+          <div class="searchrow">
+            <div class="field">
+              <button class="field__pin" id="btnPin" type="button"></button>
+              <input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+              <button class="field__x" id="qClear" type="button" hidden></button>
+              <button class="herebtn" id="btnMark" type="button"></button>
+            </div>
+          </div>
+          <div class="strip" id="quick">
+            <div class="pair">
+              <button class="pair__b" id="chipToilet" type="button"></button>
+              <button class="pair__b" id="chipOffice" type="button"></button>
+            </div>
+            <button class="tile tile--sign" id="btnPlaces" type="button"></button>
+          </div>
+          <div class="langs" id="langs" role="group">
+            <button class="round" id="btnDevice" type="button"></button>
+          </div>
+          <p class="note" id="offlineBanner" role="status" hidden></p>
+          <p class="sr-only" id="srCount" role="status" aria-live="polite"></p>
+          <div class="recent" id="recent" hidden>
+            <h2 class="h-sec" id="recentTitle"></h2>
+            <div class="recent__row" id="recentRow"></div>
+          </div>
+          <div class="places" id="places">
+            <h2 class="h-sec" id="placesTitle"></h2>
+            <div class="places__row" id="placesRow"></div>
+          </div>
+          <ul class="rooms" id="roomList"></ul>
+          <div class="empty" id="emptyState" hidden>
+            <strong id="emptyTitle"></strong>
+            <p id="emptyHint"></p>
+            <button class="btn" id="emptyAll" type="button"></button>
+          </div>
+        </section>
+        <section id="viewRoute" hidden>
+          <div class="route__card" id="routeCard">
+            <div class="sign" id="sign">
+              <ol class="sign__track" id="signTrack"></ol>
+              <div class="sign__bars" id="signBars" aria-hidden="true"></div>
+            </div>
+            <div class="route__top">
+              <button class="round" id="btnBack" type="button"></button>
+              <div class="route__main">
+                <h2 class="route__dest" id="routeDest" tabindex="-1"></h2>
+                <p class="route__summary" id="routeSummary" role="status"></p>
+              </div>
+              <button class="btn route__next" id="signNext" type="button"></button>
+            </div>
+          </div>
+          <h3 class="sr-only" id="routeStepsTitle"></h3>
+          <button class="route__from" id="btnChangeStart" type="button"></button>
+          <ol class="steps" id="routeSteps"></ol>
+        </section>
+      </div>
+    </aside>
+    <main class="mapwrap" id="mapwrap">
+      <div id="map" role="application"></div>
+      <div class="v3d" id="view3d" hidden></div>
+      <div class="mapui">
+        <div class="pickbanner" id="pickBanner" hidden>
+          <span class="dot" aria-hidden="true"></span>
+          <span class="banner__t" id="pickText" role="status"></span>
+          <button class="round" id="pickCancel" type="button"></button>
+          <button class="pickbanner__room" id="pickRoom" type="button"></button>
+        </div>
+        <div class="quakebanner" id="quakeBanner" role="alert" hidden>
+          <span class="banner__t" id="quakeText"></span>
+          <button class="round" id="quakeClose" type="button"></button>
+        </div>
+        <div class="quakebanner shelterbanner" id="shelterBanner" role="alert" hidden>
+          <span class="banner__t" id="shelterText"></span>
+          <button class="round" id="shelterClose" type="button"></button>
+        </div>
+        <div class="plate tools">
+          <button class="tool" id="btnDay" type="button"></button>
+          <button class="tool" id="btnLang" type="button"></button>
+        </div>
+        <div class="plate alerts">
+          <button class="alarm alarm--shelter" id="btnShelter" type="button" aria-pressed="false"></button>
+          <button class="alarm alarm--quake" id="btnQuake" type="button" aria-pressed="false"></button>
+        </div>
+        <div class="locchip" id="locChip" hidden>
+          <button type="button" class="locchip__t" id="locShow"><span class="dot" aria-hidden="true"></span><span id="locText"></span></button>
+          <button type="button" class="round" id="locClear"></button>
+        </div>
+        <a class="osm" dir="ltr" lang="en" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+        <p class="v3dhint" id="v3dHint" role="status" hidden></p>
+        <div class="wxchip" id="wxChip" hidden></div>
+        <button class="pill" id="btnWalk" type="button" hidden></button>
+        <button class="pill pill--spot" id="btnSpot" type="button" aria-expanded="false" aria-controls="spots" hidden></button>
+        <div class="plate spots" id="spots" hidden></div>
+        <div class="plate lead" id="lead" hidden>
+          <span class="lead__a" id="leadIcon" aria-hidden="true"></span>
+          <span class="lead__t" role="status"><b id="leadHead" dir="auto"></b><small id="leadTail" dir="auto"></small></span>
+          <button class="lead__go" id="btnLead" type="button" aria-pressed="false"></button>
+        </div>
+        <button class="fab radar" id="btnRadar" type="button" hidden><canvas id="radar" aria-hidden="true"></canvas></button>
+        <div class="joy" id="joy" aria-hidden="true" hidden><div class="joy__knob"></div></div>
+        <div class="walkhelp" id="walkHelp" aria-hidden="true" hidden><p class="walkhelp__go"><i></i><span id="helpGo"></span></p><p class="walkhelp__look"><i></i><span id="helpLook"></span></p></div>
+        <div class="fabs" id="fabs">
+          <button class="fab fab--film" id="btnFilm" type="button" hidden></button>
+          <button class="fab fab--eye" id="btnEye" type="button" aria-pressed="false"></button>
+          <button class="fab fab--mini" id="btnFit" type="button"><canvas id="mini" aria-hidden="true"></canvas></button>
+          <button class="fab fab--3d" id="btn3d" type="button" aria-pressed="false"><span class="holo" aria-hidden="true"></span><span class="peek" aria-hidden="true"></span><b>3D</b><span class="tip3d" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>try{var s=JSON.parse(localStorage.getItem("shell"));if(s&&s.l===document.documentElement.lang){for(var k in s.h)document.getElementById(k).innerHTML=s.h[k];document.getElementById("q").placeholder=s.q}}catch(e){}</script>
+  <dialog id="dlgHere" class="island" aria-labelledby="hereTitle">
+    <form method="dialog" class="dlg">
+      <div class="dlg__top"><h2 id="hereTitle" tabindex="-1" autofocus></h2><button class="round" id="hereCancel" value="cancel"></button></div>
+      <button class="choice" id="chTap" type="button"></button>
+      <div class="field"><span class="field__pin" id="hereIcon" aria-hidden="true"></span><input id="hereQ" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+      <ul class="rooms rooms--dialog" id="hereList"></ul>
+    </form>
+  </dialog>
+  <dialog id="dlgPhoto" class="photo" aria-labelledby="photoCap">
+    <form method="dialog" class="photo__form">
+      <div class="photo__stage" id="photoStage">
+        <img id="photoImg" alt="" decoding="async" draggable="false">
+        <button type="button" class="photo__arrow" id="photoPrev"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button type="button" class="photo__arrow" id="photoNext"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <span class="photo__count" id="photoCount"></span>
+        <button class="photo__x" id="photoClose" value="close"></button>
+      </div>
+      <p class="photo__cap" id="photoCap" aria-live="polite"></p>
+      <div class="photo__thumbs" id="photoThumbs" hidden></div>
+      <div class="photo__foot">
+        <button class="btn" id="photoGo" type="button" hidden></button>
+      </div>
+    </form>
+  </dialog>
+  <noscript><p style="padding:24px;font:18px system-ui">JavaScript נדרש. / Требуется JavaScript. / JavaScript is required.</p></noscript>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
